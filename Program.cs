@@ -93,6 +93,12 @@ Question[] questions =
              "4"
             ,"22"
             ,"18"
+            ,"12"
+        ],
+        correctAnswer = 0
+    },
+    new Question
+    {
         questionText = "What was the first game the character Mario appeared in?",
         answers = [
              "Mario Bros."
@@ -248,6 +254,9 @@ Question[] questions =
             ,"Charles Expressive Cheeserton"
             ,"Chucky Excelsior Cheese"
             ,"Chucky Expressive Cheese"
+        ],
+        correctAnswer = 0
+    },
     new Question
     {
         questionText = "How much wood could a woodchuck chuck if a woodchuck could chuck wood?",
