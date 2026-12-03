@@ -496,6 +496,66 @@ bool DisplayQuestion(int index)
     }
 }
 
+void getRank(int score)
+{
+    if (score < 0)
+    {
+        print("RANK: ???");
+        print("How did we get here?");
+    }
+    else if (score == 0)
+    {
+        print("RANK: BRUH");
+        print("dude");
+    }
+    else if (score < 6)
+    {
+        print("RANK: F");
+        print("I, uh... well... you... didn't miss EVERY question...!");
+    }
+    else if (score == 6)
+    {
+        print("RANK: D");
+        print("Well, at least you didn't fail.");
+    }
+    else if (score == 7)
+    {
+        print("RANK: C");
+        print("Keep trying, I believe in you!");
+    }
+    else if (score == 8)
+    {
+        print("RANK: B");
+        print("8/10 is still solid!");
+    }
+    else if (score == 9)
+    {
+        print("RANK: A");
+        print("You only missed one, good job!");
+    }
+    else if (score == 10)
+    {
+        print("RANK: S");
+        print("You got a perfect 10/10! Nice!");
+    }
+    else if (score == 87)
+    {
+        //i dont know why but it was on the doc so in it goes
+        print("RANK: Markiplier");
+        print("YOU FOUND SECRET EE! HERE IS REARD");
+    }
+    else if (score > 10)
+    {
+        print("RANK: P");
+        print("I don't know how you got here, but good job I guess!");
+    }
+    else
+    {
+        print("RANK: UNKNOWN");
+        print("something went wrong oopsie daisies");
+    }
+}
+
 // Prints text one character at a time; pressing a key skips it
 static void print(string s)
 {
