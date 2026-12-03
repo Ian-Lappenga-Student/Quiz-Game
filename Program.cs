@@ -364,14 +364,63 @@ string[] invalidMsgs =
 };
 
 //it's the game(tm)
+var random = new Random();
+
 void game()
 {
-    var random = new Random();
+    
+}
 
-    print(questions[random.Next(0, 29)].questionText);
+bool DisplayQuestion(int index)
+{
+    var q = questions[index];
+
+    print(q.questionText);
+
+    for (int i = 0; i < (q.answers.Length); i++)
+    {
+        print((i + 1) + ". " + questions[index].answers[i]);
+    }
+
+    bool isValid = false;
+    int answer = -1;
+
+    do
+    {
+        string answerText = Console.ReadLine();
+
+        try 
+        {
+            answer = int.Parse(answerText);
+            isValid = true;
+            if (answer > 4 || answer < 1)
+            {
+                int no = random.Next(0, (invalidMsgs.Length - 1));
+                print(invalidMsgs[no]);
+                isValid = false;
+            }
+        }
+        catch
+        {
+            int no = random.Next(0, (invalidMsgs.Length - 1));
+            print(invalidMsgs[no]);
+        }
+    } while (!isValid);
+
+    if ((answer - 1) == q.correctAnswer)
+    {
+        print(correctMsgs[random.Next(0, (correctMsgs.Length-1))]);
+        return true;
+    }
+    else 
+    {
+        print(incorrectMsgs[random.Next(0, (incorrectMsgs.Length-1))]);
+        return false;
+    }
 }
 
 game();
+print(DisplayQuestion(random.Next(0, 29)).ToString());
 
 // Prints text one character at a time; pressing a key skips it
 static void print(string s)
