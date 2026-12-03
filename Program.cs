@@ -336,6 +336,35 @@ Question[] questions =
     }
 };
 
+string[] correctMsgs =
+{
+     ":D"
+    ,"Your did it"
+    ,"congrations"
+    ,"Correct!"
+    ,"Ding ding ding!!"
+}
+
+string[] incorrectMsgs =
+{
+     "*LOUD INCORRECT BUZZER*"
+    ,"You're a failure"
+    ,"no"
+    ,"""NO! What could have possibly made you think that THAT was the correct answer?
+        Were you not paying attention, or did you simply lack the cognitive ability
+        to answer such a simple question??"""
+    ,"Potassium deficiency is a slow and insidious killer."
+}
+
+string[] invalidMsgs = 
+{
+     "gng what are you even saying atp"
+    ,"??????????"
+    ,"Are you do have a stupid?"
+    ,"Ok yeah sure whatever I guess I don't get paid enough to care anymore"
+    ,"Okay."
+}
+
 //it's the game(tm)
 void game()
 {
