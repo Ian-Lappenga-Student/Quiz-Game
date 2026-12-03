@@ -336,7 +336,91 @@ Question[] questions =
     }
 };
 
-print(questions[0].questionText);
+string[] correctMsgs =
+{
+     ":D"
+    ,"Your did it"
+    ,"congrations"
+    ,"Correct!"
+    ,"Ding ding ding!!"
+};
+
+string[] incorrectMsgs =
+{
+     "*LOUD INCORRECT BUZZER*"
+    ,"You're a failure"
+    ,"no"
+    ,"NO! What could have possibly made you think that THAT was the correct answer? Were you not paying attention, or did you simply lack the cognitive ability to answer such a simple question??"
+    ,"Potassium deficiency is a slow and insidious killer."
+};
+
+string[] invalidMsgs = 
+{
+     "gng what are you even saying atp"
+    ,"??????????"
+    ,"Are you do have a stupid?"
+    ,"Ok yeah sure whatever I guess I don't get paid enough to care anymore"
+    ,"Okay."
+};
+
+//it's the game(tm)
+var random = new Random();
+
+void game()
+{
+    
+}
+
+bool DisplayQuestion(int index)
+{
+    var q = questions[index];
+
+    print(q.questionText);
+
+    for (int i = 0; i < (q.answers.Length); i++)
+    {
+        print((i + 1) + ". " + questions[index].answers[i]);
+    }
+
+    bool isValid = false;
+    int answer = -1;
+
+    do
+    {
+        string answerText = Console.ReadLine();
+
+        try 
+        {
+            answer = int.Parse(answerText);
+            isValid = true;
+            if (answer > 4 || answer < 1)
+            {
+                int no = random.Next(0, (invalidMsgs.Length - 1));
+                print(invalidMsgs[no]);
+                isValid = false;
+            }
+        }
+        catch
+        {
+            int no = random.Next(0, (invalidMsgs.Length - 1));
+            print(invalidMsgs[no]);
+        }
+    } while (!isValid);
+
+    if ((answer - 1) == q.correctAnswer)
+    {
+        print(correctMsgs[random.Next(0, (correctMsgs.Length-1))]);
+        return true;
+    }
+    else 
+    {
+        print(incorrectMsgs[random.Next(0, (incorrectMsgs.Length-1))]);
+        return false;
+    }
+}
+
+game();
+print(DisplayQuestion(random.Next(0, 29)).ToString());
 
 // Prints text one character at a time; pressing a key skips it
 static void print(string s)
