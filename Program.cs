@@ -336,7 +336,15 @@ Question[] questions =
     }
 };
 
-print(questions[0].questionText);
+//it's the game(tm)
+void game()
+{
+    var random = new Random();
+
+    print(questions[random.Next(0, 29)].questionText);
+}
+
+game();
 
 // Prints text one character at a time; pressing a key skips it
 static void print(string s)
