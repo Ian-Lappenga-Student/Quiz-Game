@@ -64,38 +64,38 @@ Question[] questions =
 
     new Question
     {
-        questionText = "What are the 7 main colors?",
+        questionText = "What are the 7 colors of the rainbow?",
         answers = [
-             "Red, Orange, Yellow, Green, Blue, Indigo, and Violet"
+             "Red, Orange, Green, Blue, Cyan, Purple, and Violet"
             ,"Red, Yellow, Green, Cyan, Blue, Violet, and Purple"
-            ,"Red, Orange, Green, Blue, Cyan, Purple, and Violet"
+            ,"Red, Orange, Yellow, Green, Blue, Indigo, and Violet"
             ,"Red, Yellow, Green, Cyan, Blue, Indigo, and Purple"
         ],
-        correctAnswer = 0
+        correctAnswer = 2
     },
 
     new Question
     {
         questionText = "What year did the Atari 2600 launch?",
         answers = [
-             "1977"
+             "1979"
             ,"1975"
-            ,"1979"
+            ,"1977"
             ,"1972"
         ],
-        correctAnswer = 0
+        correctAnswer = 2
     },
 
     new Question
     {
         questionText = "How many United States presidents have been assassinated?",
         answers = [
-             "4"
-            ,"22"
-            ,"18"
-            ,"12"
+             "12"
+            ,"3"
+            ,"2"
+            ,"4"
         ],
-        correctAnswer = 0
+        correctAnswer = 3
     },
     new Question
     {
@@ -190,36 +190,36 @@ Question[] questions =
     {
         questionText = "What Call of Duty game was the first to have the Zombies side mode?",
         answers = [
-             "World at War"
+             "World War 2"
             ,"Black Ops 1"
             ,"Modern Warfare"
-            ,"World War 2"
+            ,"World at War"
         ],
-        correctAnswer = 0
+        correctAnswer = 3
     },
 
     new Question
     {
         questionText = "What does LOL stand for?",
         answers = [
-             "Laugh out Loud"
-            ,"Lots of Love"
+             "Lots of Love"
+            ,"Laugh out Loud"
             ,"Love Of the Lord"
             ,"Literary Outstanding Life"
         ],
-        correctAnswer = 0
+        correctAnswer = 1
     },
 
     new Question
     {
         questionText = "What is the title of the first ever YouTube video?",
         answers = [
-             "Me at the zoo"
+             "My cats"
             ,"Hello world!"
-            ,"My cats"
+            ,"Me at the zoo"
             ,"Let's Play: Mario Bros."
         ],
-        correctAnswer = 0
+        correctAnswer = 2
     },
 
     new Question
@@ -238,12 +238,12 @@ Question[] questions =
     {
         questionText = "WHAT IS 9+10?",
         answers = [
-             "21"
+             "910"
             ,"19"
             ,"18"
-            ,"24"
+            ,"21"
         ],
-        correctAnswer = 0
+        correctAnswer = 3
     },
 
     new Question
@@ -425,7 +425,7 @@ void game()
     {
         while (true)
         {
-            int index = random.Next(0, questions.Length - 1);
+            int index = random.Next(0, questions.Length);
             if (!qIndexes.Contains(index))
             {
                 qIndexes[i] = index;
@@ -441,7 +441,9 @@ void game()
             score++;
         }
     }
-    print(score.ToString());
+    Console.Clear();
+    print($"SCORE: {score}/10");
+    getRank(score);
 }
 
 // Asks user question depending on index and returns true/false depending on correctness
@@ -470,27 +472,27 @@ bool DisplayQuestion(int index)
             isValid = true;
             if (answer > 4 || answer < 1)
             {
-                int no = random.Next(0, (invalidMsgs.Length - 1));
+                int no = random.Next(0, (invalidMsgs.Length));
                 print(invalidMsgs[no]);
                 isValid = false;
             }
         }
         catch
         {
-            int no = random.Next(0, (invalidMsgs.Length - 1));
+            int no = random.Next(0, (invalidMsgs.Length));
             print(invalidMsgs[no]);
         }
     } while (!isValid);
 
     if ((answer - 1) == q.correctAnswer)
     {
-        print(correctMsgs[random.Next(0, (correctMsgs.Length-1))]);
+        print(correctMsgs[random.Next(0, (correctMsgs.Length))]);
         Thread.Sleep(1000);
         return true;
     }
     else 
     {
-        print(incorrectMsgs[random.Next(0, (incorrectMsgs.Length-1))]);
+        print(incorrectMsgs[random.Next(0, (incorrectMsgs.Length))]);
         Thread.Sleep(1000);
         return false;
     }
