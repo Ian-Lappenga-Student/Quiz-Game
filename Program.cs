@@ -430,7 +430,7 @@ void game()
     {
         while (true)
         {
-            int index = random.Next(0, questions.Length - 1);
+            int index = random.Next(0, questions.Length);
             if (!qIndexes.Contains(index))
             {
                 qIndexes[i] = index;
@@ -477,27 +477,27 @@ bool DisplayQuestion(int index)
             isValid = true;
             if (answer > 4 || answer < 1)
             {
-                int no = random.Next(0, (invalidMsgs.Length - 1));
+                int no = random.Next(0, (invalidMsgs.Length));
                 print(invalidMsgs[no]);
                 isValid = false;
             }
         }
         catch
         {
-            int no = random.Next(0, (invalidMsgs.Length - 1));
+            int no = random.Next(0, (invalidMsgs.Length));
             print(invalidMsgs[no]);
         }
     } while (!isValid);
 
     if ((answer - 1) == q.correctAnswer)
     {
-        print(correctMsgs[random.Next(0, (correctMsgs.Length-1))]);
+        print(correctMsgs[random.Next(0, (correctMsgs.Length))]);
         Thread.Sleep(1000);
         return true;
     }
     else 
     {
-        print(incorrectMsgs[random.Next(0, (incorrectMsgs.Length-1))]);
+        print(incorrectMsgs[random.Next(0, (incorrectMsgs.Length))]);
         Thread.Sleep(1000);
         return false;
     }
