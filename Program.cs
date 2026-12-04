@@ -385,6 +385,11 @@ void mainMenu()
             {
                 inputValid = true;
             }
+            else
+            {
+                print("Invalid input, please input a number from 1-3");
+            }
+
         }
         catch
         {
@@ -441,7 +446,9 @@ void game()
             score++;
         }
     }
-    print(score.ToString());
+    Console.Clear();
+    print("SCORE: " + score.ToString());
+    getRank(score);
 }
 
 // Asks user question depending on index and returns true/false depending on correctness
